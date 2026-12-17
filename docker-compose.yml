@@ -1,0 +1,53 @@
+version: "3.8"
+
+services:
+  crdb-node1:
+    image: cockroachdb/cockroach:v23.1.17
+    container_name: crdb-node1
+    hostname: crdb-node1
+    command: start --insecure --advertise-addr=crdb-node1:26257 --http-addr=crdb-node1:8080 --join=crdb-node1:26257,crdb-node2:26257,crdb-node3:26257
+    ports:
+      - "26257:26257"
+      - "8080:8080"
+    volumes:
+      - crdb-data1:/cockroach/cockroach-data
+
+  crdb-node2:
+    image: cockroachdb/cockroach:v23.1.17
+    container_name: crdb-node2
+    hostname: crdb-node2
+    command: start --insecure --advertise-addr=crdb-node2:26257 --http-addr=crdb-node2:8080 --join=crdb-node1:26257,crdb-node2:26257,crdb-node3:26257
+    ports:
+      - "26258:26257"
+      - "8081:8080"
+    volumes:
+      - crdb-data2:/cockroach/cockroach-data
+
+  crdb-node3:
+    image: cockroachdb/cockroach:v23.1.17
+    container_name: crdb-node3
+    hostname: crdb-node3
+    command: start --insecure --advertise-addr=crdb-node3:26257 --http-addr=crdb-node3:8080 --join=crdb-node1:26257,crdb-node2:26257,crdb-node3:26257
+    ports:
+      - "26259:26257"
+      - "8082:8080"
+    volumes:
+      - crdb-data3:/cockroach/cockroach-data
+
+  haproxy:
+    image: haproxy:3.0-alpine
+    container_name: crdb-haproxy
+    ports:
+      - "26260:26260"
+      - "8404:8404"
+    volumes:
+      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    depends_on:
+      - crdb-node1
+      - crdb-node2
+      - crdb-node3
+
+volumes:
+  crdb-data1:
+  crdb-data2:
+  crdb-data3:

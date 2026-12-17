@@ -1,0 +1,26 @@
+erDiagram
+    USERS ||--o{ TODOS : "owns"
+    USERS {
+        UUID user_id PK "DEFAULT gen_random_uuid()"
+        STRING email UK "NOT NULL"
+        STRING full_name "NOT NULL"
+        TIMESTAMPTZ created_at "DEFAULT now()"
+    }
+    TODOS {
+        UUID todo_id PK "DEFAULT gen_random_uuid()"
+        UUID user_id FK "REFERENCES users(user_id)"
+        STRING title "NOT NULL"
+        STRING description "NULLABLE"
+        STRING priority "low | medium | high"
+        BOOL is_completed "DEFAULT false"
+        TIMESTAMPTZ created_at "DEFAULT now()"
+        TIMESTAMPTZ updated_at "DEFAULT now()"
+    }
+    IDEMPOTENCY_KEYS {
+        STRING idempotency_key PK
+        STRING endpoint "NOT NULL"
+        STRING request_hash "SHA-256 payload"
+        INT response_status "HTTP status"
+        JSONB response_body "Cached JSON response"
+        TIMESTAMPTZ created_at "DEFAULT now()"
+    }
