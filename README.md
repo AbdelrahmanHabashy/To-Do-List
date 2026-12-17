@@ -36,5 +36,3 @@
    ```
    Observe HAProxy stats at `http://localhost:8404/stats` and CockroachDB DB Console at `http://localhost:8080`.
    
-Hate Niggers
-
