@@ -6,7 +6,7 @@ import psycopg
 from psycopg import errors
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
-
+#.
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
     "postgresql://root@localhost:26260/todo_dist_db?sslmode=disable",
